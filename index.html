@@ -1,0 +1,1383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F5F2EE">
+<title>好好开花</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Reset & Base ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html { font-size: 16px; }
+body {
+  font-family: system-ui, 'PingFang SC', 'Noto Sans SC', 'Helvetica Neue', 'Microsoft YaHei', sans-serif;
+  background: #F5F2EE;
+  color: #2C2C2E;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== CSS Variables ===== */
+:root {
+  --bg: #F5F2EE;
+  --card: #FFFFFF;
+  --card-alt: #FAF8F5;
+  --divider: #F0EDE8;
+  --accent: #D4944C;
+  --accent-light: #F2DCC4;
+  --accent-bg: #FDF5EC;
+  --green: #7A8B6F;
+  --green-light: #E8EDE4;
+  --brown: #B8AFA6;
+  --brown-light: #E8E4DF;
+  --text1: #2C2C2E;
+  --text2: #6B6B6F;
+  --text3: #AEAEB2;
+  --text4: #D1D1D6;
+  --radius-card: 20px;
+  --radius-btn: 14px;
+  --radius-input: 12px;
+  --radius-pill: 20px;
+  --radius-sheet: 24px;
+  --shadow-card: 0 2px 12px rgba(0,0,0,0.04);
+  --shadow-cta: 0 4px 16px rgba(0,0,0,0.06);
+  --font-num: 'Playfair Display', system-ui, serif;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body.theme-matcha {
+  --welcome-bg: linear-gradient(165deg, #EAECE8, #F6F7F5, #EAECE8);
+  --bg: #F6F7F5; --card: #FFFFFF; --card-alt: #F0F2ED; --divider: #E8EBE5;
+  --accent: #6B8E6B; --accent-light: #C2D1C2; --accent-bg: #F0F5F0;
+  --green: #C48B71; --green-light: #EBDCD5;
+  --brown: #A3A09A; --brown-light: #E2E1DF;
+}
+body.theme-seasalt {
+  --welcome-bg: linear-gradient(165deg, #E6EAF0, #F2F5F8, #E6EAF0);
+  --bg: #F2F5F8; --card: #FFFFFF; --card-alt: #EDF1F5; --divider: #E4E9F0;
+  --accent: #6B839E; --accent-light: #C2CBD4; --accent-bg: #F0F4F8;
+  --green: #C8969E; --green-light: #EBDCD5;
+  --brown: #C2B8A3; --brown-light: #E8E4DF;
+}
+body.theme-wood {
+  --welcome-bg: linear-gradient(165deg, #EEEEEE, #F9F9F9, #EEEEEE);
+  --bg: #F9F9F9; --card: #FFFFFF; --card-alt: #F2F2F2; --divider: #EEEEEE;
+  --accent: #5C5C5C; --accent-light: #CCCCCC; --accent-bg: #F0F0F0;
+  --green: #B28862; --green-light: #EBE5DF;
+  --brown: #5A7364; --brown-light: #E2EBE5;
+}
+body.theme-sakura {
+  --welcome-bg: linear-gradient(165deg, #F5EBEB, #FCF8F8, #F5EBEB);
+  --bg: #FCF8F8; --card: #FFFFFF; --card-alt: #F9F0F2; --divider: #F5EBEB;
+  --accent: #B8848C; --accent-light: #DDC2C5; --accent-bg: #FAF0F2;
+  --green: #C2A895; --green-light: #EBE1DB;
+  --brown: #9E96A3; --brown-light: #EAE5EB;
+}
+
+/* ===== Layout ===== */
+.app-container { max-width: 480px; margin: 0 auto; min-height: 100vh; min-height: 100dvh; position: relative; background: linear-gradient(180deg, #FDFDFE 0%, #F5F6F8 100%); }
+
+/* ===== Pages ===== */
+.page { display: none; opacity: 0; transition: opacity 0.35s ease; }
+.page.active { display: flex; flex-direction: column; opacity: 1; }
+
+/* ===== Home Page ===== */
+#home { padding: 40px 24px calc(24px + var(--safe-bottom)); min-height: 100vh; }
+.greeting-header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 24px; }
+.user-avatar { width: 36px; height: 36px; border-radius: 50%; background: #E5E5EA; display: flex; align-items: center; justify-content: center; color: #FFF; flex-shrink: 0; }
+.user-avatar svg { width: 20px; height: 20px; opacity: 0.6; }
+.search-bar { flex: 1; margin: 0 16px; background: #F0F0F3; border-radius: 20px; height: 36px; display: flex; align-items: center; justify-content: center; font-size: 13px; color: var(--text3); }
+.greeting { font-size: 32px; font-weight: 600; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; letter-spacing: -0.5px; margin-bottom: 8px; }
+.quote-row { display: flex; align-items: center; gap: 6px; margin-bottom: 32px; }
+.quote-text { font-size: 13px; color: var(--text2); letter-spacing: 0.5px; }
+
+/* Pools & Tools Layout */
+.pool-list { display: flex; flex-direction: column; gap: 16px; }
+.tool-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 24px; }
+
+/* 3D Glassmorphism Cards */
+.pool-card {
+  background: var(--card); border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.03); padding: 24px 20px;
+  position: relative; overflow: hidden;
+  cursor: pointer; transition: transform 0.2s;
+  display: flex; flex-direction: column;
+  background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(245,245,248,0.8) 100%);
+  border: 1px solid rgba(255,255,255,0.8);
+}
+.pool-card:active { transform: scale(0.96); }
+.pool-card-icon {
+  position: absolute; right: -20px; bottom: -20px; width: 140px; height: 140px;
+  opacity: 0.15; pointer-events: none;
+  display: flex; align-items: center; justify-content: center; z-index: 0;
+}
+.pool-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; position: relative; z-index: 1; width: 100%;}
+.pool-card-left { display: flex; align-items: center; gap: 8px; justify-content: flex-start; }
+.pool-name { font-size: 16px; font-weight: 600; color: #333; margin-top: 0; text-align: left; width: auto; }
+.pool-amount { display: block; font-family: var(--font-num); font-size: 26px; font-weight: 600; position: relative; z-index: 1;}
+.pool-subtitle { display: block; font-size: 11px; color: var(--text3); margin-left: 16px; margin-top: 2px; position: relative; z-index: 1;}
+.pool-progress { display: block; height: 8px; background: rgba(0,0,0,0.05); border-radius: 4px; margin-bottom: 8px; position: relative; z-index: 1; overflow: hidden; }
+.pool-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--text3); position: relative; z-index: 1; }
+.type-badge { display: inline-flex; }
+.pool-dot { display: block; width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.pool-dot-1 { background: var(--accent); }
+.pool-dot-2 { background: var(--green); }
+.pool-dot-3 { background: var(--brown); }
+
+
+/* Home Buttons */
+.home-actions { margin-top: 8px; }
+.home-actions .btn-primary { margin-bottom: 10px; }
+.home-actions .btn-outline {
+  display: block; width: 100%; padding: 14px; border: 1.5px solid var(--divider);
+  border-radius: var(--radius-btn); background: var(--card); color: var(--text3);
+  font-size: 14px; cursor: pointer; font-family: inherit; transition: border-color 0.2s;
+}
+.home-actions .btn-outline:active { border-color: var(--text4); }
+.home-footer { text-align: center; padding: 30px 0 10px; display: flex; align-items: center; justify-content: center; }
+.home-footer .brand-name { font-size: 9px; letter-spacing: 4px; color: var(--text4); }
+.settings-btn {
+  position: fixed; right: 20px; bottom: calc(24px + var(--safe-bottom));
+  width: 48px; height: 48px; border-radius: 50%; border: none;
+  background: var(--card); box-shadow: 0 2px 16px rgba(0,0,0,0.08);
+  cursor: pointer; font-size: 18px; color: var(--text3);
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.2s; z-index: 50;
+}
+.settings-btn:active { transform: scale(0.92); }
+
+/* ===== Dashboard Page ===== */
+#dashboard { padding: 20px 20px calc(20px + var(--safe-bottom)); min-height: 100vh; }
+.dash-back {
+  border: none; background: none; color: var(--text3); font-size: 13px;
+  cursor: pointer; padding: 4px 0; margin-bottom: 8px; font-family: inherit;
+}
+.dash-title { font-size: 26px; font-weight: 700; margin-bottom: 16px; }
+.section-label {
+  font-size: 10px; letter-spacing: 3px; color: var(--text3);
+  margin-bottom: 12px; text-transform: uppercase;
+}
+
+/* Dashboard Pool Cards */
+.dash-pool-card {
+  background: var(--card); border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card); padding: 20px; margin-bottom: 12px;
+}
+.dash-pool-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.dash-pool-name { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+.dash-pool-amount { font-family: var(--font-num); font-size: 22px; font-weight: 600; }
+.dash-progress { height: 8px; background: var(--divider); border-radius: 4px; margin-bottom: 8px; overflow: hidden; }
+.dash-progress-bar { height: 100%; border-radius: 4px; transition: width 0.5s ease; }
+.dash-pool-meta { display: flex; justify-content: space-between; font-size: 11px; color: var(--text3); margin-bottom: 12px; }
+.dash-toggle {
+  border: none; background: none; color: var(--text3); font-size: 12px;
+  cursor: pointer; padding: 4px 0; font-family: inherit; width: 100%; text-align: center;
+  transition: color 0.2s;
+}
+.dash-toggle:hover { color: var(--text2); }
+.dash-records { display: none; margin-top: 12px; border-top: 1px solid var(--divider); padding-top: 12px; }
+.dash-records.open { display: block; }
+.dash-record {
+  display: flex; align-items: center; padding: 10px 0;
+  border-bottom: 1px solid var(--divider); font-size: 13px;
+}
+.dash-record:last-child { border-bottom: none; }
+.dash-record-date { color: var(--text3); width: 80px; flex-shrink: 0; font-size: 12px; }
+.dash-record-note { flex: 1; color: var(--text2); }
+.dash-record-amount { font-family: var(--font-num); font-weight: 500; margin: 0 10px; white-space: nowrap; }
+.dash-record-del {
+  width: 24px; height: 24px; border: none; background: none;
+  color: var(--text4); cursor: pointer; font-size: 14px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: color 0.2s;
+}
+.dash-record-del:hover { color: #E88; }
+.dash-record-happy { font-size: 14px; margin-left: 4px; }
+
+/* Tool Cards */
+.tool-card {
+  background: var(--card); border-radius: 16px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.02); padding: 16px 16px;
+  position: relative; overflow: hidden;
+  cursor: pointer; transition: transform 0.2s;
+  display: flex; flex-direction: row; align-items: center; justify-content: flex-start;
+  gap: 12px;
+  background: linear-gradient(135deg, rgba(255,255,255,1) 0%, rgba(245,245,248,0.8) 100%);
+  border: 1px solid rgba(255,255,255,0.8);
+}
+.tool-card:active { transform: scale(0.96); }
+.tool-icon {
+  width: 36px; height: 36px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.tool-icon svg { width: 100%; height: 100%; }
+.tool-info { display: flex; flex-direction: column; align-items: flex-start; flex: 1; }
+.tool-title { font-size: 14px; font-weight: 500; color: var(--text1); text-align: left; margin: 0; }
+.tool-desc { display: none; }
+.tool-arrow { display: none; }
+
+/* ===== Welcome Page ===== */
+#welcome {
+  min-height: 100vh; min-height: 100dvh;
+  background: radial-gradient(circle at center 35%, rgba(255,255,255,0.6) 0%, var(--bg) 100%);
+  align-items: center; justify-content: center;
+  padding: 40px 20px calc(40px + var(--safe-bottom));
+  text-align: center;
+}
+#welcome .welcome-icon {
+  width: 140px; height: 140px; margin-bottom: 32px;
+}
+#welcome .welcome-text {
+  font-size: 26px; font-weight: 500; letter-spacing: 4px;
+  color: var(--text1); margin-bottom: 12px;
+}
+#welcome .welcome-sub {
+  font-size: 14px; font-weight: 400; letter-spacing: 2px;
+  color: var(--text3); margin-bottom: auto;
+}
+#welcome .welcome-top { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+#welcome .welcome-bottom { width: 100%; max-width: 320px; padding: 24px; background: rgba(255,255,255,0.6); border-radius: 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.02); border: 1px solid rgba(255,255,255,0.8); backdrop-filter: blur(10px); }
+#welcome .brand-name {
+  font-size: 11px; letter-spacing: 6px; color: var(--text4);
+  margin-bottom: 24px; text-transform: uppercase; font-weight: 600;
+}
+.btn-primary {
+  display: block; width: 100%; padding: 16px; border: none; border-radius: var(--radius-btn);
+  background: var(--accent);
+  color: #ffffff; font-size: 16px; font-weight: 500;
+  cursor: pointer; box-shadow: 0 4px 16px rgba(0,0,0,0.06); transition: transform 0.2s, opacity 0.2s, background 0.2s;
+  font-family: inherit;
+}
+.btn-primary:active { transform: scale(0.97); opacity: 0.9; }
+.btn-secondary {
+  display: block; width: 100%; padding: 14px; border: none; background: none;
+  color: var(--text3); font-size: 14px; cursor: pointer; font-family: inherit;
+  transition: color 0.2s;
+}
+.btn-secondary:hover { color: var(--text2); }
+
+/* ===== Sheet / Modal ===== */
+.sheet-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.3);
+  z-index: 100; opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.sheet-overlay.open { opacity: 1; pointer-events: auto; }
+.sheet {
+  position: fixed; left: 0; right: 0; bottom: 0;
+  max-width: 480px; margin: 0 auto;
+  background: var(--card); border-radius: var(--radius-sheet) var(--radius-sheet) 0 0;
+  z-index: 101; transform: translateY(100%);
+  transition: transform 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+  max-height: 90vh; overflow-y: auto;
+  padding: 0 20px calc(20px + var(--safe-bottom));
+  -webkit-overflow-scrolling: touch;
+}
+.sheet.open { transform: translateY(0); }
+.sheet-handle {
+  width: 36px; height: 4px; background: var(--divider); border-radius: 2px;
+  margin: 10px auto 16px;
+}
+.sheet-title { font-size: 18px; font-weight: 600; margin-bottom: 16px; text-align: center; }
+
+/* Tabs */
+.tab-bar { display: flex; gap: 0; margin-bottom: 16px; background: var(--bg); border-radius: var(--radius-pill); padding: 3px; }
+.tab-item {
+  flex: 1; padding: 10px 4px; border: none; background: none;
+  font-size: 12px; color: var(--text3); cursor: pointer;
+  border-radius: calc(var(--radius-pill) - 3px); transition: all 0.25s;
+  font-family: inherit; display: flex; align-items: center; justify-content: center; gap: 4px;
+  white-space: nowrap;
+}
+.tab-item.active { background: var(--card); color: var(--text1); font-weight: 500; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.tab-icon { font-size: 14px; }
+
+/* Pills / Tags */
+.pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.pill {
+  padding: 8px 16px; border-radius: var(--radius-pill); border: 1.5px solid var(--divider);
+  background: var(--card); font-size: 13px; color: var(--text2); cursor: pointer;
+  font-family: inherit; transition: all 0.2s;
+}
+.pill.active { border-color: var(--accent); background: var(--accent-bg); color: var(--accent); }
+.pill-add {
+  padding: 8px 14px; border-radius: var(--radius-pill); border: 1.5px dashed var(--divider);
+  background: none; font-size: 13px; color: var(--text4); cursor: pointer; font-family: inherit;
+}
+
+/* Form */
+.form-group { margin-bottom: 14px; }
+.form-label { font-size: 12px; color: var(--text3); margin-bottom: 6px; display: block; }
+.form-input {
+  width: 100%; padding: 14px 16px; border: 1.5px solid var(--divider);
+  border-radius: var(--radius-input); font-size: 16px; background: var(--card-alt);
+  color: var(--text1); outline: none; font-family: inherit;
+  transition: border-color 0.2s;
+}
+.form-input:focus { border-color: var(--accent-light); }
+.form-input[type="number"] { font-family: var(--font-num); font-size: 20px; font-weight: 500; }
+.form-input[type="date"] { font-family: inherit; }
+
+/* Happy Rating */
+.happy-row { display: flex; gap: 8px; margin-bottom: 16px; }
+.happy-btn {
+  width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--divider);
+  background: var(--card); font-size: 20px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s;
+}
+.happy-btn.active { border-color: var(--accent); background: var(--accent-bg); transform: scale(1.1); }
+
+/* ===== Asset Sheet ===== */
+.asset-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.asset-label { font-size: 14px; color: var(--text2); }
+.asset-input {
+  width: 140px; padding: 10px 12px; border: 1.5px solid var(--divider);
+  border-radius: var(--radius-input); font-family: var(--font-num);
+  font-size: 16px; text-align: right; background: var(--card-alt);
+  color: var(--text1); outline: none;
+}
+.asset-input:focus { border-color: var(--accent-light); }
+.asset-total {
+  text-align: center; font-size: 13px; color: var(--text3);
+  padding: 16px 0; border-top: 1px solid var(--divider); margin-top: 8px;
+}
+.asset-total span { font-family: var(--font-num); font-size: 22px; font-weight: 600; color: var(--text1); display: block; margin-top: 4px; }
+
+/* ===== Hourly Sheet ===== */
+.hourly-salary-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 14px 0; margin-bottom: 16px; border-bottom: 1px solid var(--divider);
+}
+.hourly-salary-label { font-size: 14px; color: var(--text2); }
+.hourly-salary-val { font-family: var(--font-num); font-size: 18px; font-weight: 500; }
+.hourly-salary-edit { border: none; background: none; color: var(--accent); font-size: 12px; cursor: pointer; font-family: inherit; margin-left: 8px; }
+.hourly-center { text-align: center; margin-bottom: 20px; }
+.hourly-center p { font-size: 14px; color: var(--text2); margin-bottom: 14px; }
+.hourly-stepper { display: flex; align-items: center; justify-content: center; gap: 20px; }
+.stepper-btn {
+  width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--divider);
+  background: var(--card); font-size: 20px; cursor: pointer; color: var(--text2);
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s; font-family: inherit;
+}
+.stepper-btn:active { background: var(--bg); }
+.stepper-val { font-family: var(--font-num); font-size: 36px; font-weight: 600; min-width: 60px; text-align: center; }
+.stepper-unit { font-size: 12px; color: var(--text3); margin-top: 2px; }
+.hourly-punch { margin: 16px auto; display: block; padding: 14px 48px; }
+.hourly-divider { height: 1px; background: var(--divider); margin: 20px 0; }
+.hourly-stats { display: flex; justify-content: space-around; text-align: center; margin-bottom: 16px; }
+.hourly-stat-label { font-size: 11px; color: var(--text3); margin-bottom: 4px; }
+.hourly-stat-val { font-family: var(--font-num); font-size: 20px; font-weight: 600; }
+.hourly-stat-val.green { color: var(--green); }
+.hourly-stat-sub { font-size: 10px; color: var(--text4); margin-top: 2px; }
+.hourly-log { margin-top: 8px; }
+.hourly-log-item {
+  display: flex; justify-content: space-between; padding: 10px 0;
+  border-bottom: 1px solid var(--divider); font-size: 13px;
+}
+.hourly-log-date { color: var(--text3); }
+.hourly-log-hours { font-family: var(--font-num); font-weight: 500; }
+
+/* ===== Settings Sheet ===== */
+.setting-row { display: flex; align-items: center; margin-bottom: 16px; gap: 12px; }
+.setting-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.setting-label { flex: 1; font-size: 14px; }
+.setting-input {
+  width: 100px; padding: 10px 12px; border: 1.5px solid var(--divider);
+  border-radius: var(--radius-input); font-family: var(--font-num);
+  font-size: 16px; text-align: right; background: var(--card-alt);
+  color: var(--text1); outline: none;
+}
+.setting-input:focus { border-color: var(--accent-light); }
+.setting-total {
+  text-align: center; font-size: 13px; color: var(--text3);
+  padding-top: 16px; border-top: 1px solid var(--divider); margin-top: 4px; margin-bottom: 20px;
+}
+.setting-total span { font-family: var(--font-num); font-size: 20px; font-weight: 600; color: var(--text1); }
+
+/* Theme Selector */
+.theme-selector { display: flex; gap: 16px; justify-content: center; margin-bottom: 24px; padding-top: 10px; }
+.theme-btn {
+  width: 34px; height: 34px; min-width: 34px; min-height: 34px; 
+  border-radius: 50%; border: 2px solid transparent;
+  background-color: var(--t-color); cursor: pointer; 
+  transition: transform 0.2s, border-color 0.2s;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1); padding: 0; outline: none;
+  appearance: none; -webkit-appearance: none; display: block;
+}
+.theme-btn.active { border-color: var(--text1); transform: scale(1.15); }
+
+/* UI Badge */
+.type-badge {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 2px 5px; border-radius: 4px; font-size: 10px; font-weight: 500;
+  margin-left: 6px; vertical-align: middle; line-height: 1;
+}
+.type-badge.expense { background: var(--card-alt); color: var(--text2); border: 1px solid var(--divider); }
+.type-badge.saving { background: var(--accent-bg); color: var(--accent); border: 1px solid var(--accent-light); }
+
+/* ===== Toast ===== */
+.toast {
+  position: fixed; top: 60px; left: 50%; transform: translateX(-50%) translateY(-20px);
+  background: var(--text1); color: #fff; padding: 12px 24px; border-radius: 30px;
+  font-size: 13px; z-index: 200; opacity: 0; pointer-events: none;
+  transition: all 0.3s ease; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ===== Confetti ===== */
+.confetti-container { position: fixed; inset: 0; pointer-events: none; z-index: 300; overflow: hidden; }
+.confetti-piece {
+  position: absolute; width: 10px; height: 10px;
+  animation: confetti-fall 3.5s ease-in forwards;
+}
+@keyframes confetti-fall {
+  0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+.fade-in { animation: fadeIn 0.4s ease both; }
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar { width: 0; }
+
+/* ===== Custom Add Modal ===== */
+.mini-modal {
+  position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  background: var(--card); border-radius: var(--radius-card); padding: 24px;
+  z-index: 150; box-shadow: 0 8px 40px rgba(0,0,0,0.15);
+  width: calc(100% - 60px); max-width: 320px;
+  display: none;
+}
+.mini-modal.open { display: block; }
+.mini-modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,0.3);
+  z-index: 149; display: none;
+}
+.mini-modal-overlay.open { display: block; }
+.mini-modal h3 { font-size: 16px; margin-bottom: 14px; }
+.mini-modal input {
+  width: 100%; padding: 12px; border: 1.5px solid var(--divider);
+  border-radius: var(--radius-input); font-size: 14px; margin-bottom: 14px;
+  outline: none; font-family: inherit; background: var(--card-alt);
+}
+.mini-modal input:focus { border-color: var(--accent-light); }
+.mini-modal-btns { display: flex; gap: 10px; }
+.mini-modal-btns button { flex: 1; padding: 12px; border-radius: var(--radius-btn); border: none; font-size: 14px; cursor: pointer; font-family: inherit; }
+.mini-modal-btns .cancel-btn { background: var(--bg); color: var(--text3); }
+.mini-modal-btns .confirm-btn { background: var(--accent); color: #fff; }
+
+/* Salary edit inline */
+.salary-edit-inline { display: none; gap: 8px; align-items: center; }
+.salary-edit-inline.open { display: flex; }
+.salary-edit-input { width: 120px; padding: 8px 10px; border: 1.5px solid var(--divider); border-radius: var(--radius-input); font-family: var(--font-num); font-size: 16px; text-align: right; outline: none; background: var(--card-alt); }
+.salary-edit-input:focus { border-color: var(--accent-light); }
+.salary-edit-ok { border: none; background: var(--accent); color: #fff; padding: 8px 16px; border-radius: var(--radius-btn); font-size: 12px; cursor: pointer; font-family: inherit; }
+
+/* Pool card carryover */
+.pool-carryover { font-size: 10px; color: var(--green); margin-left: 16px; margin-top: 1px; }
+</style>
+</head>
+<body>
+<div class="app-container">
+  <!-- ===== Welcome Page ===== -->
+  <div id="welcome" class="page active">
+    <div class="welcome-top">
+      <img class="welcome-icon" src="welcome-icon-nobg-rembg.png" alt="好好开花">
+      <div class="welcome-text" id="welcomeText">欢迎一起开花</div>
+      <div class="welcome-sub">让时间长出复利</div>
+    </div>
+    <div class="welcome-bottom">
+      <div class="brand-name">好好开花</div>
+      <button class="btn-primary" onclick="goHome(true)">记一笔</button>
+      <button class="btn-secondary" onclick="goPage('dashboard')">查看全览</button>
+    </div>
+  </div>
+
+  <!-- ===== Home Page ===== -->
+  <div id="home" class="page">
+    <div class="greeting-header fade-in">
+      <div style="flex:1;"></div>
+      <div class="user-avatar" onclick="openSettings()" style="background:none; color:var(--text4); cursor:pointer; width:36px; height:36px; display:flex; justify-content:center; align-items:center; transition: color 0.2s;">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="3"></circle>
+          <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+        </svg>
+      </div>
+    </div>
+    
+    <div class="greeting fade-in" id="greetingText"></div>
+    <div class="quote-row fade-in" style="cursor: pointer;" onclick="refreshQuote()">
+      <div class="quote-text" id="quoteText"></div>
+    </div>
+
+    <!-- Pool Cards -->
+    <div id="poolCards" class="pool-list"></div>
+
+    <div class="section-label fade-in" style="margin-top:24px; margin-bottom:12px; font-weight:600; font-size:12px;">附加功能</div>
+    <!-- Tool Cards -->
+    <div id="toolCards" class="tool-grid"></div>
+
+    <div class="home-footer"><div class="brand-name" onclick="goPage('dashboard')">好好开花 (全览)</div></div>
+  </div>
+
+  <!-- ===== Dashboard Page ===== -->
+  <div id="dashboard" class="page">
+    <button class="dash-back" onclick="goPage('home')">‹ 返回</button>
+    <div class="dash-title fade-in">全览</div>
+    <div class="section-label">本月能量池</div>
+    <div id="dashPools"></div>
+    <div class="section-label" style="margin-top:20px">工具</div>
+    <div class="tool-card" onclick="openAsset()">
+      <div class="tool-icon">📊</div>
+      <div class="tool-info"><div class="tool-title">资产状况更新</div><div class="tool-desc">记录你每月的资产概况</div></div>
+      <div class="tool-arrow">›</div>
+    </div>
+    <div class="tool-card" onclick="openHourly()">
+      <div class="tool-icon">⏱️</div>
+      <div class="tool-info"><div class="tool-title">时薪计算器</div><div class="tool-desc">打卡今日工时，看看你的时薪</div></div>
+      <div class="tool-arrow">›</div>
+    </div>
+    <div class="home-footer"><div class="brand-name">好好开花</div></div>
+  </div>
+</div>
+
+<!-- ===== Sheet Overlay ===== -->
+<div class="sheet-overlay" id="sheetOverlay" onclick="closeSheet()"></div>
+
+<!-- ===== Record Sheet ===== -->
+<div class="sheet" id="recordSheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title">记一笔</div>
+  <div class="tab-bar" id="recordTabs"></div>
+  <div class="pill-row" id="recordPills"></div>
+  <div class="form-group">
+    <label class="form-label">金额</label>
+    <input type="number" class="form-input" id="recordAmount" placeholder="0.00" inputmode="decimal">
+  </div>
+  <div class="form-group">
+    <label class="form-label">日期</label>
+    <input type="date" class="form-input" id="recordDate">
+  </div>
+  <div class="form-group">
+    <label class="form-label">备注</label>
+    <input type="text" class="form-input" id="recordNote" placeholder="写点什么…">
+  </div>
+  <div id="happyGroup" style="display:none">
+    <label class="form-label">开心程度</label>
+    <div class="happy-row" id="happyRow"></div>
+  </div>
+  <button class="btn-primary" onclick="saveRecord()" style="margin-top:8px">保存</button>
+  <button class="btn-secondary" onclick="closeSheet()">取消</button>
+</div>
+
+<!-- ===== Asset Sheet ===== -->
+<div class="sheet" id="assetSheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title">资产状况</div>
+  <div id="assetFields"></div>
+  <div class="asset-total">总资产<span id="assetTotal">¥0</span></div>
+  <button class="btn-primary" onclick="saveAsset()">保存</button>
+  <button class="btn-secondary" onclick="closeSheet()">取消</button>
+</div>
+
+<!-- ===== Hourly Sheet ===== -->
+<div class="sheet" id="hourlySheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title">时薪计算器</div>
+  <p style="font-size:12px;color:var(--text3);text-align:center;margin-bottom:16px;">首次使用请根据实际情况修改月薪金额</p>
+  <div class="hourly-salary-row">
+    <span class="hourly-salary-label">月薪</span>
+    <span>
+      <span class="hourly-salary-val" id="hourlyDispSalary">¥10,000</span>
+      <button class="hourly-salary-edit" id="salaryEditBtn" onclick="toggleSalaryEdit()">修改</button>
+    </span>
+  </div>
+  <div class="salary-edit-inline" id="salaryEditRow">
+    <input type="number" class="salary-edit-input" id="salaryInput" placeholder="10000">
+    <button class="salary-edit-ok" onclick="saveSalary()">确定</button>
+  </div>
+  <div class="hourly-center">
+    <p>今天工作了几小时？</p>
+    <div class="hourly-stepper">
+      <button class="stepper-btn" onclick="stepHours(-0.5)">−</button>
+      <div><div class="stepper-val" id="hourlyVal">8</div><div class="stepper-unit">小时</div></div>
+      <button class="stepper-btn" onclick="stepHours(0.5)">+</button>
+    </div>
+  </div>
+  <button class="btn-primary hourly-punch" onclick="punchHours()">打卡</button>
+  <div class="hourly-divider"></div>
+  <div class="hourly-stats">
+    <div><div class="hourly-stat-label">平均日工时</div><div class="hourly-stat-val" id="hAvgHours">—</div><div class="hourly-stat-sub" id="hPunchDays"></div></div>
+    <div><div class="hourly-stat-label">预估时薪</div><div class="hourly-stat-val green" id="hHourlyRate">—</div><div class="hourly-stat-sub" id="hMonthHours"></div></div>
+  </div>
+  <div class="hourly-log" id="hourlyLog"></div>
+</div>
+
+<!-- ===== Settings Sheet ===== -->
+<div class="sheet" id="settingsSheet">
+  <div class="sheet-handle"></div>
+  <div class="sheet-title">设置</div>
+  
+  <div class="sheet-title" style="font-size:15px;margin-bottom:12px;text-align:left;">1. 你的称呼</div>
+  <div class="setting-row" style="margin-bottom: 24px;">
+    <input type="text" class="setting-input" id="cfgName" placeholder="怎么称呼你？" style="text-align:left; width: 100%;">
+  </div>
+
+  <div class="sheet-title" style="font-size:15px;margin-bottom:4px;text-align:left;">2. 每月能量池分配</div>
+  <p style="font-size:11px;color:var(--text3);text-align:left;margin-bottom:16px;line-height:1.4;">按个人情况填写及分配，修改后当月立即生效，已有记录不受影响。</p>
+  
+  <div class="setting-row" style="flex-direction:column; align-items:flex-end;">
+    <div style="display:flex; width:100%; align-items:center;">
+      <div class="setting-dot pool-dot-1"></div><div class="setting-label">基础与效率 <span class="type-badge expense">支出</span></div>
+      <input type="number" class="setting-input" id="cfgP1">
+    </div>
+    <div class="setting-ratio" style="width:100%; text-align:right; font-size:11px; color:var(--text3); margin-top:6px;">专家建议: 50% &nbsp;|&nbsp; 你的分配: <span id="ratio1">0%</span></div>
+  </div>
+  <div class="setting-row" style="flex-direction:column; align-items:flex-end;">
+    <div style="display:flex; width:100%; align-items:center;">
+      <div class="setting-dot pool-dot-2"></div><div class="setting-label">体验与生命力 <span class="type-badge expense">支出</span></div>
+      <input type="number" class="setting-input" id="cfgP2">
+    </div>
+    <div class="setting-ratio" style="width:100%; text-align:right; font-size:11px; color:var(--text3); margin-top:6px;">专家建议: 30% &nbsp;|&nbsp; 你的分配: <span id="ratio2">0%</span></div>
+  </div>
+  <div class="setting-row" style="flex-direction:column; align-items:flex-end;">
+    <div style="display:flex; width:100%; align-items:center;">
+      <div class="setting-dot pool-dot-3"></div><div class="setting-label">长期自由 <span class="type-badge saving">储蓄</span></div>
+      <input type="number" class="setting-input" id="cfgP3">
+    </div>
+    <div class="setting-ratio" style="width:100%; text-align:right; font-size:11px; color:var(--text3); margin-top:6px;">专家建议: 20% &nbsp;|&nbsp; 你的分配: <span id="ratio3">0%</span></div>
+  </div>
+  <div class="setting-total" style="margin-top:10px; display:flex; align-items:center; justify-content:space-between; padding-top:16px;">
+    <span>每月总金额</span>
+    <input type="number" class="setting-input" id="cfgTotalInput" style="font-weight:600; color:var(--text1);" placeholder="10000">
+  </div>
+  
+  <div class="sheet-title" style="font-size:15px;margin-bottom:12px;text-align:left;margin-top:24px;">3. 皮肤配色</div>
+  <div class="theme-selector" id="themeSelector">
+    <button class="theme-btn" data-theme="default" style="--t-color:#D4944C" title="焦糖暖米"></button>
+    <button class="theme-btn" data-theme="matcha" style="--t-color:#6B8E6B" title="抹茶生椰"></button>
+    <button class="theme-btn" data-theme="seasalt" style="--t-color:#6B839E" title="海盐晚霞"></button>
+    <button class="theme-btn" data-theme="wood" style="--t-color:#B28862" title="木质熏香"></button>
+    <button class="theme-btn" data-theme="sakura" style="--t-color:#B8848C" title="樱花白茶"></button>
+  </div>
+
+  <button class="btn-primary" onclick="saveCfg()" style="margin-top: 16px;">保存</button>
+  <button class="btn-secondary" onclick="closeSettingsSheet()">取消</button>
+</div>
+
+<!-- ===== Custom Add Modal ===== -->
+<div class="mini-modal-overlay" id="miniOverlay" onclick="closeMiniModal()"></div>
+<div class="mini-modal" id="miniModal">
+  <h3>添加自定义分类</h3>
+  <input type="text" id="customName" placeholder="分类名称">
+  <input type="number" id="customAmount" placeholder="快捷金额（可选）">
+  <div class="mini-modal-btns">
+    <button class="cancel-btn" onclick="closeMiniModal()">取消</button>
+    <button class="confirm-btn" onclick="addCustom()">添加</button>
+  </div>
+</div>
+
+<!-- ===== Toast ===== -->
+<div class="toast" id="toast"></div>
+
+<script>
+/* ===== Data Layer ===== */
+const STORAGE_KEY = 'hhkh_data';
+const CFG_KEY = 'hhkh_cfg';
+
+const POOL_META = {
+  1: { name: '基础与效率', type: 'expense', typeLabel: '支出', sub: '维持生活运转', color: 'var(--accent)', shorts: [
+    {n:'房租',a:3500},{n:'水电',a:0},{n:'交通',a:0},{n:'日用',a:0}
+  ]},
+  2: { name: '体验与生命力', type: 'expense', typeLabel: '支出', sub: '享受生活的美好', color: 'var(--green)', shorts: [
+    {n:'鲜花',a:0},{n:'美容',a:0},{n:'酒店',a:0},{n:'美食',a:0}
+  ]},
+  3: { name: '长期自由', type: 'saving', typeLabel: '储蓄', sub: '为未来积蓄力量', color: 'var(--brown)', shorts: [
+    {n:'基金',a:0},{n:'微众银行',a:0},{n:'全部存入',a:0}
+  ]}
+};
+
+const ASSET_FIELDS = [
+  {key:'bank',label:'银行存款'},{key:'yuebao',label:'余额宝/零钱通'},
+  {key:'fund',label:'基金'},{key:'stock',label:'股票'},
+  {key:'gold',label:'黄金'},{key:'other',label:'其他'}
+];
+
+const QUOTES = [
+  '真正的财富，是你看不见的那些选择权。',
+  '衡量财富的最佳标准，是所拥有的，减去你想要的。',
+  '存下的每一笔钱，都是在赎回未来的时间。',
+  '最快的致富之道，是慢慢来。',
+  '独立，拥有人生最高的投资收益率。',
+  '金钱能带来的最大红利，是不用取悦任何人的自由。',
+  '财务成功的关键，不在于你的智商，而在于你的行为。',
+  '你未曾花掉的钱，买到的是思想的独立和日程的掌控感。',
+  '做时间的朋友，在长期的坚持中收获静默复利。',
+  '财富的真正定义，不在于你拥有多少，而在于拥有和渴望之间的差距。',
+  '去赚能让你拥有“说不”底气的钱。',
+  '投资的目标不是一次赚很多，而是一直能赚钱。'
+];
+
+const HAPPY_EMOJIS = ['😐','🙂','😊','😄','🥰'];
+
+function getCfg() {
+  try { return JSON.parse(localStorage.getItem(CFG_KEY)) || {p1:8500,p2:4000,p3:5000}; }
+  catch { return {p1:8500,p2:4000,p3:5000}; }
+}
+function saveCfgData(c) { localStorage.setItem(CFG_KEY, JSON.stringify(c)); }
+
+function getData() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || initData(); }
+  catch { return initData(); }
+}
+function saveData(d) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+
+function initData() {
+  const cfg = getCfg();
+  const now = new Date();
+  const month = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
+  const d = {
+    currentMonth: month,
+    pools: {
+      '1': {total:cfg.p1, spent:0, records:[]},
+      '2': {total:cfg.p2, spent:0, records:[], carryover:0},
+      '3': {total:cfg.p3, saved:0, records:[]}
+    },
+    assets: [],
+    hourly: {salary: cfg.p1 + cfg.p2 + cfg.p3, log:[]},
+    customShorts: {'1':[],'2':[],'3':[]}
+  };
+  saveData(d);
+  return d;
+}
+
+function checkMonth() {
+  const d = getData();
+  const cfg = getCfg();
+  const now = new Date();
+  const month = now.getFullYear() + '-' + String(now.getMonth()+1).padStart(2,'0');
+  if (d.currentMonth !== month) {
+    // Pool 2 carryover
+    const p2 = d.pools['2'];
+    const co = Math.max(0, p2.total + (p2.carryover||0) - p2.spent);
+    d.pools['1'] = {total:cfg.p1, spent:0, records:[]};
+    d.pools['2'] = {total:cfg.p2, spent:0, records:[], carryover:co};
+    d.pools['3'] = {total:cfg.p3, saved:0, records:[]};
+    d.currentMonth = month;
+    // clear hourly log for new month
+    d.hourly.log = [];
+    saveData(d);
+  }
+  return d;
+}
+
+/* ===== Page Navigation ===== */
+function goPage(id) {
+  document.querySelectorAll('.page').forEach(p => { p.classList.remove('active'); });
+  const page = document.getElementById(id);
+  page.classList.add('active');
+  if (id === 'welcome') {
+    const cfg = getCfg();
+    document.getElementById('welcomeText').textContent = cfg.userName ? `欢迎一起开花，${cfg.userName}` : '欢迎一起开花';
+  }
+  if (id === 'home') renderHome();
+  if (id === 'dashboard') renderDash();
+}
+function goHome(autoRecord) {
+  goPage('home');
+  if (autoRecord) setTimeout(() => openRecord(), 350);
+}
+
+/* ===== Greeting ===== */
+function getGreeting() {
+  const h = new Date().getHours();
+  const cfg = getCfg();
+  const nameStr = cfg.userName ? `，${cfg.userName}` : '';
+  if (h < 12) return '早上好' + nameStr;
+  if (h < 18) return '下午好' + nameStr;
+  return '晚上好' + nameStr;
+}
+
+/* ===== Quote ===== */
+let lastQuoteIdx = -1;
+function refreshQuote() {
+  let idx;
+  do { idx = Math.floor(Math.random() * QUOTES.length); } while (idx === lastQuoteIdx && QUOTES.length > 1);
+  lastQuoteIdx = idx;
+  document.getElementById('quoteText').textContent = QUOTES[idx];
+}
+
+/* ===== Pool SVG Icons ===== */
+function poolIcon(pid) {
+  if (pid === '1' || pid === 1) return '<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#A5C9FF"/><stop offset="100%" stop-color="#4F7CFF"/></linearGradient></defs><rect x="15" y="25" width="70" height="50" rx="15" fill="url(#g1)" opacity="0.8"/><rect x="25" y="15" width="30" height="15" rx="8" fill="#A5C9FF" opacity="0.6"/><path d="M40 35 L60 35 L50 60 Z" fill="#fff" opacity="0.3"/></svg>';
+  if (pid === '2' || pid === 2) return '<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFD1A5"/><stop offset="100%" stop-color="#FF764F"/></linearGradient></defs><rect x="20" y="20" width="60" height="60" rx="16" fill="url(#g2)" opacity="0.8"/><circle cx="35" cy="35" r="12" fill="#fff" opacity="0.4"/><path d="M40 80 L70 30 L80 80 Z" fill="#FF764F" opacity="0.9"/></svg>';
+  return '<svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="g3" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#A5FFC9"/><stop offset="100%" stop-color="#4FCCA6"/></linearGradient></defs><rect x="15" y="15" width="55" height="70" rx="10" fill="url(#g3)" opacity="0.8"/><rect x="30" y="25" width="55" height="70" rx="10" fill="#4FCCA6" opacity="0.4"/><line x1="30" y1="35" x2="50" y2="35" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="30" y1="50" x2="60" y2="50" stroke="#fff" stroke-width="4" stroke-linecap="round"/><line x1="30" y1="65" x2="45" y2="65" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>';
+}
+function poolTabIcon(pid) {
+  if (pid === 1) return '💧';
+  if (pid === 2) return '🌱';
+  return '⛰️';
+}
+
+/* ===== Render Home ===== */
+function renderHome() {
+  const d = checkMonth();
+  const cfg = getCfg();
+  document.getElementById('greetingText').textContent = getGreeting();
+  refreshQuote();
+  const container = document.getElementById('poolCards');
+  container.innerHTML = '';
+  [1,2,3].forEach(pid => {
+    const p = d.pools[pid];
+    let display, remaining, pct, progressPct;
+    if (pid === 3) {
+      display = '¥' + fmtNum(p.saved||0);
+      remaining = '目标 ¥' + fmtNum(p.total);
+      pct = p.total > 0 ? Math.min(100, ((p.saved||0)/p.total*100)) : 0;
+      progressPct = pct;
+    } else {
+      const effectiveTotal = pid === 2 ? p.total + (p.carryover||0) : p.total;
+      const rem = effectiveTotal - p.spent;
+      display = '¥' + fmtNum(rem);
+      remaining = '已花 ¥' + fmtNum(p.spent) + ' / ¥' + fmtNum(effectiveTotal);
+      pct = effectiveTotal > 0 ? ((effectiveTotal - p.spent)/effectiveTotal*100) : 100;
+      progressPct = Math.max(0, Math.min(100, pct));
+    }
+    const card = document.createElement('div');
+    card.className = 'pool-card fade-in';
+    card.style.animationDelay = (pid*0.08)+'s';
+    card.onclick = () => openRecord(pid);
+    card.innerHTML = `
+      <div class="pool-card-icon">${poolIcon(pid)}</div>
+      <div class="pool-card-header">
+        <div>
+          <div class="pool-card-left"><div class="pool-dot pool-dot-${pid}"></div><span class="pool-name">${POOL_META[pid].name} <span class="type-badge ${POOL_META[pid].type}">${POOL_META[pid].typeLabel}</span></span></div>
+          <div class="pool-subtitle">${POOL_META[pid].sub}</div>
+          ${pid===2&&(p.carryover||0)>0?'<div class="pool-carryover">含结转 ¥'+fmtNum(p.carryover)+'</div>':''}
+        </div>
+        <div class="pool-amount">${display}</div>
+      </div>
+      <div class="pool-progress"><div class="pool-progress-bar pool-progress-${pid}" style="width:${progressPct}%"></div></div>
+      <div class="pool-meta"><span>${remaining}</span><span>${Math.round(pct)}%</span></div>
+    `;
+    container.appendChild(card);
+  });
+  
+  const toolContainer = document.getElementById('toolCards');
+  toolContainer.innerHTML = '';
+  
+  // Add Asset Tool Card
+  const assetCard = document.createElement('div');
+  assetCard.className = 'tool-card fade-in';
+  assetCard.style.animationDelay = '0.32s';
+  assetCard.onclick = () => openAsset();
+  assetCard.innerHTML = `
+    <div class="tool-icon"><svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="15" y="25" width="70" height="50" rx="15" fill="var(--accent)" opacity="0.1"/><circle cx="50" cy="50" r="15" fill="var(--accent)" opacity="0.2"/><path d="M40 50 L65 50 M50 40 L50 60" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/></svg></div>
+    <div class="tool-info">
+      <div class="tool-title">资产记录</div>
+    </div>
+  `;
+  toolContainer.appendChild(assetCard);
+
+  // Add Hourly Tool Card
+  const hourlyCard = document.createElement('div');
+  hourlyCard.className = 'tool-card fade-in';
+  hourlyCard.style.animationDelay = '0.4s';
+  hourlyCard.onclick = () => openHourly();
+  hourlyCard.innerHTML = `
+    <div class="tool-icon"><svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="20" y="20" width="60" height="60" rx="16" fill="var(--accent)" opacity="0.1"/><circle cx="50" cy="50" r="18" fill="none" stroke="var(--accent)" stroke-width="4" opacity="0.3"/><path d="M50 35 L50 50 L60 60" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="tool-info">
+      <div class="tool-title">时薪计算</div>
+    </div>
+  `;
+  toolContainer.appendChild(hourlyCard);
+}
+
+/* ===== Render Dashboard ===== */
+function renderDash() {
+  const d = checkMonth();
+  const container = document.getElementById('dashPools');
+  container.innerHTML = '';
+  [1,2,3].forEach(pid => {
+    const p = d.pools[pid];
+    let display, metaLeft, metaRight, progressPct;
+    if (pid === 3) {
+      display = '¥' + fmtNum(p.saved||0);
+      metaLeft = '目标 ¥' + fmtNum(p.total);
+      const pct = p.total > 0 ? Math.min(100,((p.saved||0)/p.total*100)) : 0;
+      metaRight = Math.round(pct) + '%';
+      progressPct = pct;
+    } else {
+      const effectiveTotal = pid === 2 ? p.total + (p.carryover||0) : p.total;
+      const rem = effectiveTotal - p.spent;
+      display = '¥' + fmtNum(rem);
+      metaLeft = '剩余 ¥' + fmtNum(rem) + ' / ¥' + fmtNum(effectiveTotal);
+      const pct = effectiveTotal > 0 ? ((effectiveTotal-p.spent)/effectiveTotal*100) : 100;
+      metaRight = Math.round(Math.max(0,pct)) + '%';
+      progressPct = Math.max(0, Math.min(100, pct));
+    }
+    const records = p.records || [];
+    const card = document.createElement('div');
+    card.className = 'dash-pool-card fade-in';
+    card.style.animationDelay = (pid*0.06)+'s';
+    let recordsHTML = '';
+    records.slice().reverse().forEach((r, ri) => {
+      const realIdx = records.length - 1 - ri;
+      const sign = pid === 3 ? '+' : '-';
+      const happyStr = r.happy ? '<span class="dash-record-happy">'+HAPPY_EMOJIS[r.happy-1]+'</span>' : '';
+      recordsHTML += `<div class="dash-record">
+        <span class="dash-record-date">${r.date}</span>
+        <span class="dash-record-note">${r.note||'—'}${happyStr}</span>
+        <span class="dash-record-amount">${sign}¥${fmtNum(r.amount)}</span>
+        <button class="dash-record-del" onclick="delRecord(${pid},${realIdx})">×</button>
+      </div>`;
+    });
+    card.innerHTML = `
+      <div class="dash-pool-header">
+        <div class="dash-pool-name"><div class="pool-dot pool-dot-${pid}"></div>${POOL_META[pid].name} <span class="type-badge ${POOL_META[pid].type}">${POOL_META[pid].typeLabel}</span></div>
+        <div class="dash-pool-amount">${display}</div>
+      </div>
+      <div class="dash-progress"><div class="dash-progress-bar pool-progress-${pid}" style="width:${progressPct}%"></div></div>
+      <div class="dash-pool-meta"><span>${metaLeft}</span><span>${metaRight}</span></div>
+      ${records.length ? `<button class="dash-toggle" onclick="toggleRecords(this)">查看明细 ▾</button><div class="dash-records">${recordsHTML}</div>` : '<div style="font-size:11px;color:var(--text4);text-align:center;padding:8px 0">暂无记录</div>'}
+    `;
+    container.appendChild(card);
+  });
+}
+
+function toggleRecords(btn) {
+  const records = btn.nextElementSibling;
+  const isOpen = records.classList.contains('open');
+  records.classList.toggle('open');
+  btn.textContent = isOpen ? '查看明细 ▾' : '收起明细 ▴';
+}
+
+function delRecord(pid, idx) {
+  const d = getData();
+  const p = d.pools[pid];
+  const rec = p.records[idx];
+  if (!rec) return;
+  if (pid === 3) {
+    p.saved = Math.max(0, (p.saved||0) - rec.amount);
+  } else {
+    p.spent = Math.max(0, p.spent - rec.amount);
+  }
+  p.records.splice(idx, 1);
+  saveData(d);
+  renderDash();
+  showToast('已删除');
+}
+
+/* ===== Sheet Control ===== */
+let currentSheet = null;
+function openSheet(id) {
+  closeSheet();
+  currentSheet = document.getElementById(id);
+  document.getElementById('sheetOverlay').classList.add('open');
+  requestAnimationFrame(() => currentSheet.classList.add('open'));
+}
+function closeSheet() {
+  document.getElementById('sheetOverlay').classList.remove('open');
+  if (currentSheet) { currentSheet.classList.remove('open'); currentSheet = null; }
+}
+
+/* ===== Record Sheet ===== */
+let activePool = 1;
+let activeShort = '';
+let activeHappy = 0;
+
+function openRecord(pid) {
+  activePool = pid || 1;
+  activeShort = '';
+  activeHappy = 0;
+  renderRecordTabs();
+  renderRecordPills();
+  renderHappyRow();
+  document.getElementById('recordAmount').value = '';
+  document.getElementById('recordDate').value = todayStr();
+  document.getElementById('recordNote').value = '';
+  document.getElementById('happyGroup').style.display = activePool === 2 ? 'block' : 'none';
+  openSheet('recordSheet');
+}
+
+function renderRecordTabs() {
+  const bar = document.getElementById('recordTabs');
+  bar.innerHTML = '';
+  [1,2,3].forEach(pid => {
+    const btn = document.createElement('button');
+    btn.className = 'tab-item' + (pid === activePool ? ' active' : '');
+    btn.innerHTML = '<span class="tab-icon">' + poolTabIcon(pid) + '</span>' + POOL_META[pid].name + '<span class="type-badge ' + POOL_META[pid].type + '">' + POOL_META[pid].typeLabel + '</span>';
+    btn.onclick = () => { activePool = pid; renderRecordTabs(); renderRecordPills(); document.getElementById('happyGroup').style.display = pid===2?'block':'none'; };
+    bar.appendChild(btn);
+  });
+}
+
+function getShorts(pid) {
+  const d = getData();
+  const customs = (d.customShorts && d.customShorts[pid]) || [];
+  return [...POOL_META[pid].shorts, ...customs];
+}
+
+function renderRecordPills() {
+  const row = document.getElementById('recordPills');
+  row.innerHTML = '';
+  const shorts = getShorts(activePool);
+  shorts.forEach(s => {
+    const btn = document.createElement('button');
+    btn.className = 'pill' + (activeShort === s.n ? ' active' : '');
+    btn.textContent = s.n;
+    btn.onclick = () => {
+      activeShort = s.n;
+      document.getElementById('recordNote').value = s.n;
+      if (s.a > 0) document.getElementById('recordAmount').value = s.a;
+      renderRecordPills();
+    };
+    row.appendChild(btn);
+  });
+  const addBtn = document.createElement('button');
+  addBtn.className = 'pill-add';
+  addBtn.textContent = '+';
+  addBtn.onclick = () => openMiniModal();
+  row.appendChild(addBtn);
+}
+
+function renderHappyRow() {
+  const row = document.getElementById('happyRow');
+  row.innerHTML = '';
+  HAPPY_EMOJIS.forEach((e, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'happy-btn' + (activeHappy === i+1 ? ' active' : '');
+    btn.textContent = e;
+    btn.onclick = () => { activeHappy = activeHappy === i+1 ? 0 : i+1; renderHappyRow(); };
+    row.appendChild(btn);
+  });
+}
+
+function saveRecord() {
+  const amt = parseFloat(document.getElementById('recordAmount').value);
+  if (!amt || amt <= 0) { showToast('请输入金额'); return; }
+  const date = document.getElementById('recordDate').value || todayStr();
+  const note = document.getElementById('recordNote').value.trim();
+  const d = getData();
+  const p = d.pools[activePool];
+  const rec = { date, amount: amt, note, happy: activePool===2 ? (activeHappy||null) : null, ts: Date.now() };
+  p.records.push(rec);
+  if (activePool === 3) {
+    p.saved = (p.saved||0) + amt;
+  } else {
+    p.spent = (p.spent||0) + amt;
+  }
+  saveData(d);
+  const prefix = activePool === 3 ? '已存入 ¥' : '已记录 -¥';
+  showToast(prefix + fmtNum(amt));
+  // Check confetti for pool 3
+  if (activePool === 3 && (p.saved||0) >= p.total) triggerConfetti();
+  // Reset for continuous entry
+  document.getElementById('recordAmount').value = '';
+  document.getElementById('recordNote').value = '';
+  activeShort = '';
+  activeHappy = 0;
+  renderRecordPills();
+  renderHappyRow();
+  renderHome();
+}
+
+/* ===== Custom Category Modal ===== */
+function openMiniModal() {
+  document.getElementById('customName').value = '';
+  document.getElementById('customAmount').value = '';
+  document.getElementById('miniOverlay').classList.add('open');
+  document.getElementById('miniModal').classList.add('open');
+}
+function closeMiniModal() {
+  document.getElementById('miniOverlay').classList.remove('open');
+  document.getElementById('miniModal').classList.remove('open');
+}
+function addCustom() {
+  const name = document.getElementById('customName').value.trim();
+  if (!name) { showToast('请输入分类名称'); return; }
+  const amt = parseFloat(document.getElementById('customAmount').value) || 0;
+  const d = getData();
+  if (!d.customShorts) d.customShorts = {'1':[],'2':[],'3':[]};
+  if (!d.customShorts[activePool]) d.customShorts[activePool] = [];
+  d.customShorts[activePool].push({n:name, a:amt});
+  saveData(d);
+  closeMiniModal();
+  renderRecordPills();
+  showToast('已添加');
+}
+
+/* ===== Asset Sheet ===== */
+function openAsset() {
+  const d = getData();
+  const container = document.getElementById('assetFields');
+  container.innerHTML = '';
+  const last = d.assets && d.assets.length > 0 ? d.assets[d.assets.length-1] : {};
+  ASSET_FIELDS.forEach(f => {
+    const row = document.createElement('div');
+    row.className = 'asset-row';
+    row.innerHTML = `<span class="asset-label">${f.label}</span><input type="number" class="asset-input" data-key="${f.key}" value="${last[f.key]||''}" placeholder="0" oninput="updateAssetTotal()">`;
+    container.appendChild(row);
+  });
+  updateAssetTotal();
+  openSheet('assetSheet');
+}
+
+function updateAssetTotal() {
+  let total = 0;
+  document.querySelectorAll('.asset-input').forEach(inp => { total += parseFloat(inp.value) || 0; });
+  document.getElementById('assetTotal').textContent = '¥' + fmtNum(total);
+}
+
+function saveAsset() {
+  const d = getData();
+  const entry = { date: todayStr(), ts: Date.now() };
+  document.querySelectorAll('.asset-input').forEach(inp => { entry[inp.dataset.key] = parseFloat(inp.value) || 0; });
+  if (!d.assets) d.assets = [];
+  d.assets.push(entry);
+  saveData(d);
+  closeSheet();
+  showToast('资产已更新');
+}
+
+/* ===== Hourly Sheet ===== */
+let hourlyHours = 8;
+
+function openHourly() {
+  const d = getData();
+  hourlyHours = 8;
+  document.getElementById('hourlyVal').textContent = hourlyHours;
+  document.getElementById('hourlyDispSalary').textContent = '¥' + fmtNum(d.hourly.salary || 10000);
+  document.getElementById('salaryInput').value = d.hourly.salary || 10000;
+  document.getElementById('salaryEditRow').classList.remove('open');
+  renderHourlyStats();
+  openSheet('hourlySheet');
+}
+
+function toggleSalaryEdit() {
+  document.getElementById('salaryEditRow').classList.toggle('open');
+}
+
+function saveSalary() {
+  const val = parseFloat(document.getElementById('salaryInput').value);
+  if (!val || val <= 0) return;
+  const d = getData();
+  d.hourly.salary = val;
+  saveData(d);
+  document.getElementById('hourlyDispSalary').textContent = '¥' + fmtNum(val);
+  document.getElementById('salaryEditRow').classList.remove('open');
+  renderHourlyStats();
+}
+
+function stepHours(delta) {
+  hourlyHours = Math.max(0, Math.min(24, hourlyHours + delta));
+  document.getElementById('hourlyVal').textContent = hourlyHours;
+}
+
+function punchHours() {
+  if (hourlyHours <= 0) { showToast('请先设置工时'); return; }
+  const d = getData();
+  const today = todayStr();
+  const log = d.hourly.log || [];
+  const existing = log.findIndex(l => l.date === today);
+  if (existing >= 0) { log[existing].hours = hourlyHours; }
+  else { log.push({date: today, hours: hourlyHours}); }
+  d.hourly.log = log;
+  saveData(d);
+  showToast('已打卡 ' + hourlyHours + 'h');
+  renderHourlyStats();
+}
+
+function renderHourlyStats() {
+  const d = getData();
+  const salary = d.hourly.salary || 10000;
+  const log = (d.hourly.log || []).filter(l => l.date.slice(0,7) === d.currentMonth);
+  const totalH = log.reduce((s,l) => s + l.hours, 0);
+  const days = log.length;
+  const avgH = days > 0 ? (totalH / days) : 0;
+  const monthH = avgH * 22;
+  const rate = monthH > 0 ? salary / monthH : 0;
+
+  document.getElementById('hAvgHours').textContent = days > 0 ? avgH.toFixed(1) + 'h' : '—';
+  document.getElementById('hPunchDays').textContent = days > 0 ? '已打卡 ' + days + '天' : '';
+  document.getElementById('hHourlyRate').textContent = rate > 0 ? '¥' + rate.toFixed(1) + '/h' : '—';
+  document.getElementById('hMonthHours').textContent = monthH > 0 ? '预估月工时 ≈ ' + Math.round(monthH) + 'h' : '';
+
+  const container = document.getElementById('hourlyLog');
+  container.innerHTML = '';
+  const weekdays = ['周日','周一','周二','周三','周四','周五','周六'];
+  log.slice().reverse().forEach(l => {
+    const dt = new Date(l.date + 'T00:00:00');
+    const wd = weekdays[dt.getDay()];
+    const item = document.createElement('div');
+    item.className = 'hourly-log-item';
+    item.innerHTML = `<span class="hourly-log-date">${l.date.slice(5)} ${wd}</span><span class="hourly-log-hours">${l.hours}h</span>`;
+    container.appendChild(item);
+  });
+}
+
+/* ===== Settings Sheet ===== */
+let tempTheme = 'default';
+
+function applyTheme(themeName) {
+  document.body.className = themeName === 'default' ? '' : 'theme-' + themeName;
+}
+applyTheme(localStorage.getItem('hhkh_theme') || 'default');
+
+function renderThemeBtns() {
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.classList.remove('active');
+    if (btn.dataset.theme === tempTheme) btn.classList.add('active');
+  });
+}
+
+document.querySelectorAll('.theme-btn').forEach(btn => {
+  btn.addEventListener('click', (e) => {
+    tempTheme = e.target.dataset.theme;
+    renderThemeBtns();
+    applyTheme(tempTheme);
+  });
+});
+
+function openSettings() {
+  const cfg = getCfg();
+  document.getElementById('cfgName').value = cfg.userName || '';
+  document.getElementById('cfgP1').value = cfg.p1;
+  document.getElementById('cfgP2').value = cfg.p2;
+  document.getElementById('cfgP3').value = cfg.p3;
+  
+  tempTheme = localStorage.getItem('hhkh_theme') || 'default';
+  renderThemeBtns();
+  
+  updateCfgTotal();
+  openSheet('settingsSheet');
+}
+
+let isUpdatingTotal = false;
+
+function updateCfgTotal() {
+  if (isUpdatingTotal) return;
+  const p1 = parseFloat(document.getElementById('cfgP1').value)||0;
+  const p2 = parseFloat(document.getElementById('cfgP2').value)||0;
+  const p3 = parseFloat(document.getElementById('cfgP3').value)||0;
+  const t = p1 + p2 + p3;
+  document.getElementById('cfgTotalInput').value = t;
+  
+  document.getElementById('ratio1').textContent = t > 0 ? Math.round(p1/t*100) + '%' : '0%';
+  document.getElementById('ratio2').textContent = t > 0 ? Math.round(p2/t*100) + '%' : '0%';
+  document.getElementById('ratio3').textContent = t > 0 ? Math.round(p3/t*100) + '%' : '0%';
+}
+
+function distributeFromTotal() {
+  isUpdatingTotal = true;
+  const t = parseFloat(document.getElementById('cfgTotalInput').value)||0;
+  // 按照专家建议比例重新分配 50%, 30%, 20%
+  const p1 = Math.round(t * 0.5);
+  const p2 = Math.round(t * 0.3);
+  const p3 = t - p1 - p2;
+  
+  document.getElementById('cfgP1').value = p1;
+  document.getElementById('cfgP2').value = p2;
+  document.getElementById('cfgP3').value = p3;
+  
+  document.getElementById('ratio1').textContent = '50%';
+  document.getElementById('ratio2').textContent = '30%';
+  document.getElementById('ratio3').textContent = '20%';
+  isUpdatingTotal = false;
+}
+
+document.getElementById('cfgP1').addEventListener('input', updateCfgTotal);
+document.getElementById('cfgP2').addEventListener('input', updateCfgTotal);
+document.getElementById('cfgP3').addEventListener('input', updateCfgTotal);
+document.getElementById('cfgTotalInput').addEventListener('input', distributeFromTotal);
+
+function saveCfg() {
+  const cfg = {
+    userName: document.getElementById('cfgName').value.trim(),
+    p1: parseFloat(document.getElementById('cfgP1').value) || 5000,
+    p2: parseFloat(document.getElementById('cfgP2').value) || 3000,
+    p3: parseFloat(document.getElementById('cfgP3').value) || 2000
+  };
+  saveCfgData(cfg);
+  
+  localStorage.setItem('hhkh_theme', tempTheme);
+  applyTheme(tempTheme);
+  
+  // Update current month totals
+  const d = getData();
+  d.pools['1'].total = cfg.p1;
+  d.pools['2'].total = cfg.p2;
+  d.pools['3'].total = cfg.p3;
+  saveData(d);
+  closeSheet();
+  showToast('设置已保存');
+  renderHome();
+}
+
+function closeSettingsSheet() {
+  const savedTheme = localStorage.getItem('hhkh_theme') || 'default';
+  applyTheme(savedTheme);
+  closeSheet();
+}
+
+/* ===== Confetti ===== */
+function triggerConfetti() {
+  const colors = ['#D4944C','#7A8B6F','#B8AFA6','#E8C89A','#A8C4A0'];
+  const container = document.createElement('div');
+  container.className = 'confetti-container';
+  document.body.appendChild(container);
+  for (let i = 0; i < 50; i++) {
+    const piece = document.createElement('div');
+    piece.className = 'confetti-piece';
+    piece.style.left = Math.random() * 100 + '%';
+    piece.style.top = -10 + 'px';
+    piece.style.background = colors[Math.floor(Math.random()*colors.length)];
+    piece.style.width = (6 + Math.random()*8) + 'px';
+    piece.style.height = (6 + Math.random()*8) + 'px';
+    piece.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+    piece.style.animationDelay = (Math.random()*1) + 's';
+    piece.style.animationDuration = (2.5 + Math.random()*2) + 's';
+    container.appendChild(piece);
+  }
+  setTimeout(() => container.remove(), 4000);
+}
+
+/* ===== Toast ===== */
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2000);
+}
+
+/* ===== Utils ===== */
+function fmtNum(n) { return Number(n).toLocaleString('zh-CN', {minimumFractionDigits:0, maximumFractionDigits:2}); }
+function todayStr() { const d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+
+/* ===== PWA Registration ===== */
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('sw.js').catch(() => {});
+  });
+}
+
+/* ===== Init ===== */
+checkMonth();
+goPage('welcome');
+</script>
+</body>
+</html>
